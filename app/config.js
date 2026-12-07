@@ -1,0 +1,1 @@
+window.QALMASYN_CONFIG={supabaseUrl:"https://tuhbxdswcwhghmbnjmop.supabase.co",supabaseAnonKey:"sb_publishable_5T9NfqxfHflW55PWV66hBg_TmnCDQSq",adminWhatsapp:""},(function(){try{var a=location.hostname,t=atob("YmVyZWtlYm94Lmt6");a!==t&&a.slice(-t.length-1)!=="."+t&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(a)&&location.replace("https://"+t+"/")}catch{}})();
