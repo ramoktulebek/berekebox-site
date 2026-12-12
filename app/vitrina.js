@@ -1,4 +1,4 @@
-(function(){const{esc:s,fmt:l,discount:v}=UI,o=window.L||(t=>t),i={orange:{hex:"#e39a45",name:o("Оранжевый","Қызғылт сары")},red:{hex:"#e65c3a",name:o("Красный","Қызыл")},pink:{hex:"#ee8aa2",name:o("Розовый","Қызғылт")},purple:{hex:"#8a64b0",name:o("Сиреневый","Күлгін")},blue:{hex:"#3f82b8",name:o("Синий","Көк")},green:{hex:"#4c9a52",name:o("Зелёный","Жасыл")},yellow:{hex:"#e3b236",name:o("Жёлтый","Сары")},brown:{hex:"#8a5a3c",name:o("Коричневый","Қоңыр")}},_={Пекарня:{color:"orange",decor:["bakery","all","bakery"]},Кофейня:{color:"brown",decor:["coffee","sweets","coffee"]},Кондитерская:{color:"pink",decor:["sweets","coffee","sweets"]},"Кафе / столовая":{color:"green",decor:["meals","all","meals"]},Кулинария:{color:"green",decor:["meals","bakery","meals"]}},h={color:"red",decor:["all","bakery","coffee"]},c=4,w=25,x=t=>{const n=String(t||"").length;return n>20?" vt__sign--s":n>13?" vt__sign--m":""},g=t=>(_[t.type]||h).color,u=t=>i[t.vtColor]?t.vtColor:g(t),S=`
+(function(){const{esc:s,fmt:l,discount:v}=UI,o=window.L||(t=>t),i={orange:{hex:"#e39a45",name:o("Оранжевый","Қызғылт сары")},red:{hex:"#e65c3a",name:o("Красный","Қызыл")},pink:{hex:"#ee8aa2",name:o("Розовый","Қызғылт")},purple:{hex:"#8a64b0",name:o("Сиреневый","Күлгін")},blue:{hex:"#3f82b8",name:o("Синий","Көк")},green:{hex:"#4c9a52",name:o("Зелёный","Жасыл")},yellow:{hex:"#e3b236",name:o("Жёлтый","Сары")},brown:{hex:"#8a5a3c",name:o("Коричневый","Қоңыр")}},_={Пекарня:{color:"orange",decor:["bakery","all","bakery"]},Кофейня:{color:"brown",decor:["coffee","sweets","coffee"]},Кондитерская:{color:"pink",decor:["sweets","coffee","sweets"]},"Кафе / столовая":{color:"green",decor:["meals","all","meals"]},Кулинария:{color:"green",decor:["meals","bakery","meals"]}},g={color:"red",decor:["all","bakery","coffee"]},c=4,w=25,x=t=>{const n=String(t||"").length;return n>20?" vt__sign--s":n>13?" vt__sign--m":""},h=t=>(_[t.type]||g).color,u=t=>i[t.vtColor]?t.vtColor:h(t),S=`
     <svg class="vt__defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="vt-front" x1="0" x2="1"><stop offset="0" stop-color="#fbdcb0"/><stop offset=".55" stop-color="#f1c48c"/><stop offset="1" stop-color="#dba567"/></linearGradient>
@@ -18,11 +18,11 @@
       <${e}${t.id?` type="button" data-offer="${s(t.id)}"`:""} class="vt__bag${t.out?" is-out":""}" style="--i:${n}"
         aria-label="${s(t.name)}, ${l(t.price)}${t.out?`, ${o("разобрали","таусылды")}`:""}">
         <svg class="vt__bagart" viewBox="0 0 76 77" aria-hidden="true"><use href="#vt-bag"/></svg>
-        ${t.out?"":`<span class="vt__off">−${t.off}%</span>`}
+        ${t.out?"":t.gift?'<span class="vt__off">🎁</span>':`<span class="vt__off">−${t.off}%</span>`}
         ${!t.out&&t.left>1?`<span class="vt__left">×${t.left}</span>`:""}
-        <span class="vt__price">${t.out?o("Разобрали","Таусылды"):l(t.price)}</span>
+        <span class="vt__price">${t.out?o("Разобрали","Таусылды"):t.gift?o("Бесплатно","Тегін"):l(t.price)}</span>
         <span class="vt__time">${s(t.from)}</span>
-      </${e}>`}function L(t,n){const e=Store.available(t);return{id:t.id,name:t.title||(Store.CATEGORIES[t.category]||{}).label||"",price:Store.buyerPrice(t),off:v(t),left:e,out:!e||n==="ended",from:t.pickupFrom,kind:n}}const O=[{id:"",name:"",price:1200,off:60,left:3,out:!1,from:"20:00",kind:"soon"},{id:"",name:"",price:1500,off:55,left:1,out:!1,from:"20:00",kind:"soon"}];function G(t,n,e={}){const z=_[t.type]||h;let r=n.map(a=>L(a,e.kindOf?e.kindOf(a):"soon"));!r.length&&e.sample&&(r=O);const $=r.filter(a=>!a.out),b=$.some(a=>a.kind==="now"),d=$.map(a=>a.from).sort()[0],E=b?o("Выдача сейчас","Қазір беріледі"):d?o(`Выдача с ${d}`,`${d} бастап`):o("Сегодня пусто","Бүгін бос"),f=r.slice(0,r.length>c?c-1:c),m=r.length-f.length,y=Store.photoUrl(t.vtPhoto)||Store.photoUrl(t.photo),k=Store.photoUrl(t.photo),p=String(t.vtSlogan||"").trim();return`
+      </${e}>`}function L(t,n){const e=Store.available(t);return{id:t.id,name:t.title||(Store.CATEGORIES[t.category]||{}).label||"",price:Store.buyerPrice(t),off:v(t),gift:t.price===0,left:e,out:!e||n==="ended",from:t.pickupFrom,kind:n}}const O=[{id:"",name:"",price:1200,off:60,left:3,out:!1,from:"20:00",kind:"soon"},{id:"",name:"",price:1500,off:55,left:1,out:!1,from:"20:00",kind:"soon"}];function G(t,n,e={}){const z=_[t.type]||g;let r=n.map(a=>L(a,e.kindOf?e.kindOf(a):"soon"));!r.length&&e.sample&&(r=O);const $=r.filter(a=>!a.out),b=$.some(a=>a.kind==="now"),d=$.map(a=>a.from).sort()[0],E=b?o("Выдача сейчас","Қазір беріледі"):d?o(`Выдача с ${d}`,`${d} бастап`):o("Сегодня пусто","Бүгін бос"),f=r.slice(0,r.length>c?c-1:c),m=r.length-f.length,y=Store.photoUrl(t.vtPhoto)||Store.photoUrl(t.photo),k=Store.photoUrl(t.photo),p=String(t.vtSlogan||"").trim();return`
       <div class="vt${b?" is-now":""}${e.still?" vt--still":""}" style="--aw:${i[u(t)].hex}">
         ${S}
         <div class="vt__sky vt__layer" style="--d:-5"></div>
@@ -45,10 +45,10 @@
               <div class="vt__bags">
                 ${f.map(M).join("")}
                 ${m>0?`<button type="button" class="vt__more" data-vt-list style="--i:${f.length}">+${m}</button>`:""}
-                ${r.length?"":`<span class="vt__empty">${o("Сегодня пакетов нет — загляни завтра","Бүгін пакет жоқ — ертең кіріп көр")}</span>`}
+                ${r.length?"":`<span class="vt__empty">${o("Сейчас пакетов нет — загляни позже","Қазір пакет жоқ — кейінірек кіріп көр")}</span>`}
               </div>
               <div class="vt__board"></div>
             </div>
           </div>
         </div>
-      </div>`}window.Vitrina={COLORS:i,SLOGAN_MAX:w,typeColor:g,colorKey:u,sceneHTML:G}})(),(function(){try{var s=location.hostname,l=atob("YmVyZWtlYm94Lmt6");s!==l&&s.slice(-l.length-1)!=="."+l&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(s)&&location.replace("https://"+l+"/")}catch{}})();
+      </div>`}window.Vitrina={COLORS:i,SLOGAN_MAX:w,typeColor:h,colorKey:u,sceneHTML:G}})(),(function(){try{var s=location.hostname,l=atob("YmVyZWtlYm94Lmt6");s!==l&&s.slice(-l.length-1)!=="."+l&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(s)&&location.replace("https://"+l+"/")}catch{}})();
