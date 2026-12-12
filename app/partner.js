@@ -93,7 +93,7 @@
             <button class="btn btn--light btn--tiny" data-edit="${n.id}">${e("Изменить","Өзгерту")}</button>
             ${!i||Store.available(n)>0?`<button class="btn btn--danger btn--tiny" data-remove="${n.id}">${e("Снять","Алып тастау")}</button>`:""}
           </div>
-        </div>`}).join(""):`<div class="empty">${e("Сегодня пакетов нет. Нажмите «Выставить пакеты», когда поймёте, что останется к вечеру.","Бүгін пакет жоқ. Кешке не қалатынын білгенде «Пакеттерді ұсыну» батырмасын басыңыз.")}</div>`}const gt={booked:[e("Ждёт выдачи","Беруді күтуде"),"pill--warn"],picked:[e("Выдан","Берілді"),"pill--done"],no_show:[e("Не пришёл","Келмеді"),"pill--muted"],cancelled:[e("Отменена","Бас тартылды"),"pill--muted"]},yt={booked:0,picked:1,no_show:2,cancelled:3};function kt(t){const n=[...t].sort((a,i)=>yt[a.status]-yt[i.status]||i.createdAt-a.createdAt);o("#booking-list").innerHTML=n.length?n.map(a=>{const i=Store.offer(a.offerId),[s,r]=gt[a.status]||[a.status,"pill--muted"],d=a.status==="booked"&&Store.pickupEnded(i);return`
+        </div>`}).join(""):`<div class="empty">${e("Сегодня пакетов нет. Нажмите «Выставить пакеты», когда поймёте, что еда останется.","Бүгін пакет жоқ. Тағам қалатынын білгенде «Пакеттерді ұсыну» батырмасын басыңыз.")}</div>`}const gt={booked:[e("Ждёт выдачи","Беруді күтуде"),"pill--warn"],picked:[e("Выдан","Берілді"),"pill--done"],no_show:[e("Не пришёл","Келмеді"),"pill--muted"],cancelled:[e("Отменена","Бас тартылды"),"pill--muted"]},yt={booked:0,picked:1,no_show:2,cancelled:3};function kt(t){const n=[...t].sort((a,i)=>yt[a.status]-yt[i.status]||i.createdAt-a.createdAt);o("#booking-list").innerHTML=n.length?n.map(a=>{const i=Store.offer(a.offerId),[s,r]=gt[a.status]||[a.status,"pill--muted"],d=a.status==="booked"&&Store.pickupEnded(i);return`
         <div class="rowitem">
           <div class="rowitem__main">
             <div class="rowitem__title">${a.code} · ${c(a.name)}${(a.qty||1)>1?` · <span class="qty-badge">×${a.qty}</span>`:""}</div>
@@ -178,7 +178,7 @@ ${m.maxNoShows||2} рет келмей қалғаннан кейін ${r.phone} 
         <div class="netinv__row">
           <input class="netinv__link" id="net-link" value="${c(i)}" readonly aria-label="${e("Ссылка-приглашение","Шақыру сілтемесі")}">
           <button class="btn btn--small" type="button" data-net="copy">${e("Скопировать","Көшіру")}</button>
-          <a class="btn btn--small btn--wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(e(`Подключите нашу точку «${t.name}» к Bereke Box — вечерние пакеты со скидкой. Регистрация по ссылке за минуту, название сети уже заполнено: ${i}`,`«${t.name}» нүктемізді Bereke Box-қа қосыңыз — кешкі жеңілдікті пакеттер. Сілтеме арқылы бір минутта тіркелу, желі атауы толтырылған: ${i}`))}">WhatsApp</a>
+          <a class="btn btn--small btn--wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(e(`Подключите нашу точку «${t.name}» к Bereke Box — остатки дня пакетами со скидкой. Регистрация по ссылке за минуту, название сети уже заполнено: ${i}`,`«${t.name}» нүктемізді Bereke Box-қа қосыңыз — күннің қалған тағамы жеңілдікпен. Сілтеме арқылы бір минутта тіркелу, желі атауы толтырылған: ${i}`))}">WhatsApp</a>
         </div>
         <button class="netinv__new" type="button" data-net="newcode">${e("Выпустить новую ссылку (старая перестанет работать)","Жаңа сілтеме шығару (ескісі жұмыс істемейді)")}</button>
       </div>
