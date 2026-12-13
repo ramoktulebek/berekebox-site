@@ -178,7 +178,7 @@ ${m.maxNoShows||2} рет келмей қалғаннан кейін ${r.phone} 
         <div class="netinv__row">
           <input class="netinv__link" id="net-link" value="${c(i)}" readonly aria-label="${e("Ссылка-приглашение","Шақыру сілтемесі")}">
           <button class="btn btn--small" type="button" data-net="copy">${e("Скопировать","Көшіру")}</button>
-          <a class="btn btn--small btn--wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(e(`Подключите нашу точку «${t.name}» к Bereke Box — остатки дня пакетами со скидкой. Регистрация по ссылке за минуту, название сети уже заполнено: ${i}`,`«${t.name}» нүктемізді Bereke Box-қа қосыңыз — күннің қалған тағамы жеңілдікпен. Сілтеме арқылы бір минутта тіркелу, желі атауы толтырылған: ${i}`))}">WhatsApp</a>
+          <a class="btn btn--small btn--wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(e(`Подключите нашу точку «${t.name}» к Bereke Box — свежая еда дня пакетами со скидкой. Регистрация по ссылке за минуту, название сети уже заполнено: ${i}`,`«${t.name}» нүктемізді Bereke Box-қа қосыңыз — күннің балғын тағамы жеңілдікпен. Сілтеме арқылы бір минутта тіркелу, желі атауы толтырылған: ${i}`))}">WhatsApp</a>
         </div>
         <button class="netinv__new" type="button" data-net="newcode">${e("Выпустить новую ссылку (старая перестанет работать)","Жаңа сілтеме шығару (ескісі жұмыс істемейді)")}</button>
       </div>
