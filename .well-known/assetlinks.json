@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kz.berekebox.app",
+      "sha256_cert_fingerprints": [
+        "A6:4E:5E:20:D3:E2:75:F9:51:A9:78:F4:65:C1:C4:5B:5F:3D:42:71:EE:03:EC:F9:4F:0E:3B:A4:70:A1:F2:29"
+      ]
+    }
+  }
+]
